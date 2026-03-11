@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🐶 Smart Pet Feeding System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="overlay">
+
+    <div class="header">
+        <h1>🐾 Smart Pet Feeding Dashboard 🐾</h1>
+        <p>Because every pet deserves timely care 💖</p>
+    </div>
+
+    <div class="schedule-box">
+        <h2>🐶 Schedule Feeding Time</h2>
+        <form method="POST">
+            <input type="text" name="pet_name" placeholder="Enter Pet Name" required>
+            <input type="time" name="feeding_time" required>
+            <button type="submit">Add Feeding 🦴</button>
+            <a href="/clear" class="clear-btn">Clear History 🗑</a>
+        </form>
+    </div>
+
+    <div class="history-box">
+        <h2>📜 Feeding History</h2>
+        <table>
+            <tr>
+                <th>Pet Name 🐕</th>
+                <th>Feeding Time ⏰</th>
+                <th>Status 📢</th>
+            </tr>
+
+            {% for item in data %}
+            <tr>
+                <td>{{ item.pet }}</td>
+                <td>{{ item.time }}</td>
+                <td class="{{ item.status }}">
+                    {{ item.status }}
+
+                    {% if item.status == "Alert" %}
+                        <audio id="sound{{ loop.index }}" autoplay
+                        onended="window.location.href='/complete/{{ loop.index0 }}'">
+                            <source src="{{ url_for('static', filename='dragon-studio-dog-barking-406629.mp3') }}">
+                        </audio>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="description-box">
+        <p>
+        The Smart Pet Feeding System is a modern web-based application developed using Flask to ensure pets are fed on time with love and care. Users can schedule feeding times along with the pet's name, and the system automatically triggers a dog barking sound alert when the scheduled time is reached. After the alert sound plays successfully, the status updates to Completed, maintaining an accurate feeding history log. This project integrates backend automation, dynamic UI design, and responsive dashboard styling to deliver a professional pet care management solution.
+        </p>
+        <h3>✨ Created by Kavya ✨</h3>
+    </div>
+
+    <div class="paws">
+        🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾
+    </div>
+
+</div>
+
+</body>
+</html>
